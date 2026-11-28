@@ -1357,7 +1357,7 @@ test("homepage articles stay readable as a list without a carousel with reduced 
   const next = blog.getByRole("button", { name: "Articolul următor" });
   const previous = blog.getByRole("button", { name: "Articolul anterior" });
   const articles = blog.getByRole("article");
-  await expect(articles).toHaveCount(2);
+  await expect(articles).toHaveCount(3);
   for (const article of await articles.all()) {
     await article.scrollIntoViewIfNeeded();
     await expect(
@@ -1463,6 +1463,11 @@ test("privacy copy preserves spaces around inline links", async ({ page }) => {
 });
 
 for (const published of [
+  {
+    title: "Nevoia de „closure”: iluzia unui final care vindecă",
+    slug: "nevoia-de-closure",
+    cover: "/images/blog/closure-figure-2026-11-28.webp",
+  },
   {
     title:
       "Ce se întâmplă, de fapt, în psihoterapie? De ce nu este suficient să primim sfaturi utile?",

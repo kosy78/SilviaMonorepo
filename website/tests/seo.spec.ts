@@ -190,6 +190,7 @@ test("server-rendered structured data identifies the site, profile, and article"
     ["/contact/", "ContactPage"],
     ["/blog/mituri-despre-psihoterapia-psihanalitica/", "BlogPosting"],
     ["/blog/ce-se-intampla-in-psihoterapie/", "BlogPosting"],
+    ["/blog/nevoia-de-closure/", "BlogPosting"],
   ] as const) {
     const response = await request.get(path);
     const html = await response.text();
@@ -241,6 +242,10 @@ test("server-rendered structured data identifies the site, profile, and article"
         "/blog/ce-se-intampla-in-psihoterapie/": {
           headline: "Ce se întâmplă, de fapt, în psihoterapie?",
           datePublished: "2026-11-12T00:00:00.000Z",
+        },
+        "/blog/nevoia-de-closure/": {
+          headline: "Nevoia de „closure” după o despărțire",
+          datePublished: "2026-11-28T00:00:00.000Z",
         },
       }[path];
       expect(page.headline).toBe(expected?.headline);
