@@ -1464,7 +1464,7 @@ test("privacy copy preserves spaces around inline links", async ({ page }) => {
 
 for (const published of [
   {
-    title: "Nevoia de „closure”: iluzia unui final care vindecă",
+    title: "Nevoia de „closure” – iluzia unui final care vindecă",
     slug: "nevoia-de-closure",
     cover: "/images/blog/closure-figure-2026-11-28.webp",
   },
