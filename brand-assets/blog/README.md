@@ -50,7 +50,7 @@ utilizatorului; nu reprezintă verificarea independentă a licenței.
 
 - Original: `closure-figure-2026-11-28.jpg` (400 × 540 px).
 - Sursă: [imagine furnizată de utilizator](https://i.pinimg.com/736x/66/1f/6a/661f6a3722013080742274b1e978d597.jpg), 2026-11-28.
-- Utilizare solicitată: imaginea principală a articolului „Nevoia de „closure”: iluzia unui final care vindecă” și miniaturile sale din blog și de pe pagina principală.
+- Utilizare solicitată: imaginea principală a articolului „Nevoia de „closure” – iluzia unui final care vindecă” și miniaturile sale din blog și de pe pagina principală.
 - Export web: `website/public/images/blog/closure-figure-2026-11-28.webp` (384 × 524 px), decupat cu 8 px pe fiecare latură pentru a elimina marginea albă neregulată a scanării, fără metadate încorporate.
 - Stare: aleasă de utilizator; la 2026-11-28, Cosmin a autorizat publicarea articolului, inclusiv a imaginii și miniaturilor.
 - Creator, licență și eventuale restricții: neconfirmate independent. Autorizarea consemnează confirmarea utilizatorului pentru utilizarea pe website, nu verificarea independentă a licenței.
