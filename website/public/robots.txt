@@ -1,9 +1,12 @@
+# Content signals: search and AI answers may use this site; model training may not.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
 
 # ChatGPT Search discovery. This is independent of model-training crawlers.
 User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
 

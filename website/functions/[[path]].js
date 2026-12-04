@@ -46,6 +46,7 @@ const SECURITY_HEADERS = {
   "Permissions-Policy":
     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
 };
+const LLMS_TXT_LINK = '</llms.txt>; rel="describedby"; type="text/plain"';
 const MAX_CONTACT_BODY_BYTES = 12_000;
 const MAX_REFLECTION_RESULT_LENGTH = 2_000;
 const CONTACT_FORMATS = new Set(["", "cabinet", "online", "nesigur"]);
@@ -402,6 +403,10 @@ export async function onRequest(context) {
     );
   } else if (isCacheableRead && STABLE_PUBLIC_ASSET_PATH.test(url.pathname)) {
     securedResponse.headers.set("Cache-Control", STABLE_PUBLIC_ASSET_CACHE);
+  }
+  // RFC 8288 pointer so agents can find the site summary without guessing.
+  if (url.pathname === "/") {
+    securedResponse.headers.set("Link", LLMS_TXT_LINK);
   }
   return securedResponse;
 }

@@ -39,6 +39,9 @@ Aceste alegeri pregătesc eligibilitatea tehnică pentru căutare. Nu constituie
 o promisiune de indexare, poziție, recomandare sau citare în răspunsuri AI.
 Nu se introduce `llms.txt`: principalele pagini sunt deja HTML static și
 semantic, iar Google nu cere fișiere sau markup special pentru funcțiile AI.
+Actualizat la 2026-12-04 de
+[[2026-12-04-llms-txt-si-semnale-pentru-agenti-ai|llms.txt și semnale pentru agenții AI]],
+care introduce `llms.txt`.
 
 ## Verificare și operare
 

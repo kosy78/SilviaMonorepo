@@ -247,6 +247,37 @@ test("public pages carry security headers and a content security policy", async 
   assert.match(response.headers.get("Permissions-Policy"), /camera=\(\)/);
 });
 
+test("only the public homepage points agents to llms.txt", async () => {
+  const html = async () =>
+    new Response("<!doctype html>", {
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+  const homepage = await onRequest(
+    requestContext({
+      authorization: null,
+      next: html,
+      requestOrigin: canonicalOrigin,
+    }),
+  );
+  assert.equal(
+    homepage.headers.get("Link"),
+    '</llms.txt>; rel="describedby"; type="text/plain"',
+  );
+
+  const contact = await onRequest(
+    requestContext({
+      authorization: null,
+      next: html,
+      path: "/contact/",
+      requestOrigin: canonicalOrigin,
+    }),
+  );
+  assert.equal(contact.headers.get("Link"), null);
+
+  const preview = await onRequest(requestContext({ next: html }));
+  assert.equal(preview.headers.get("Link"), null);
+});
+
 test("non-HTML files get security headers without a page policy", async () => {
   const response = await onRequest(
     requestContext({

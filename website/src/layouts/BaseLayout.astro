@@ -72,13 +72,24 @@ const structuredData = {
       jobTitle: "Psihoterapeut de orientare psihanalitică",
     },
     {
-      "@type": "ProfessionalService",
+      // schema.org has retired ProfessionalService in favour of LocalBusiness.
+      "@type": "LocalBusiness",
       "@id": `${siteUrl}#practice`,
       name: "Silvia Dinu",
+      alternateName: "DespreSine",
       url: siteUrl,
       description:
         "Psihoterapie psihanalitică și consiliere pentru adulți și adolescenți de la 16 ani, în București și online.",
+      image: new URL("/images/social/despresine.jpg", Astro.site).toString(),
+      email: "silvia.drn@gmail.com",
+      // The public location stays at city level; no street address in V1.
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "București",
+        addressCountry: "RO",
+      },
       areaServed: { "@type": "City", name: "București" },
+      sameAs: ["https://www.instagram.com/despre.sine/"],
       founder: { "@id": personId },
     },
     {
