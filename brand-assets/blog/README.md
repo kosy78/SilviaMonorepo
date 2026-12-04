@@ -55,3 +55,13 @@ utilizatorului; nu reprezintă verificarea independentă a licenței.
 - Stare: aleasă de utilizator; la 2026-11-28, Cosmin a autorizat publicarea articolului, inclusiv a imaginii și miniaturilor.
 - Creator, licență și eventuale restricții: neconfirmate independent. Autorizarea consemnează confirmarea utilizatorului pentru utilizarea pe website, nu verificarea independentă a licenței.
 - Consimțământ: nu este documentat; imaginea este o ilustrație fără persoane identificabile.
+
+## „Țipătul” de sărbători — 2026-12-04
+
+- Original: `holiday-scream-2026-12-04.jpg` (490 × 686 px).
+- Sursă: imagine furnizată de utilizator în chat, din `Silvia Graphics`, 2026-12-04. Este o reinterpretare de sărbători a picturii „Țipătul” de Edvard Munch.
+- Utilizare solicitată: imaginea principală a articolului „Poți merge acasă de Crăciun fără să te întorci în trecut” și miniaturile sale din blog și de pe pagina principală.
+- Export web: `website/public/images/blog/holiday-scream-2026-12-04.webp`, cu dimensiunile și proporțiile originale și fără metadate încorporate.
+- Stare: aleasă de utilizator; la 2026-12-04, Cosmin a cerut publicarea articolului, inclusiv a imaginii și miniaturilor.
+- Creator, licență și eventuale restricții: neconfirmate independent. Pictura originală a lui Munch este în domeniul public, dar această ilustrație derivată are un autor necunoscut. Autorizarea consemnează confirmarea utilizatorului pentru utilizarea pe website, nu verificarea independentă a licenței.
+- Consimțământ: nu este documentat; imaginea este o ilustrație fără persoane identificabile.

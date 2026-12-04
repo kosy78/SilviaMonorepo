@@ -191,6 +191,7 @@ test("server-rendered structured data identifies the site, profile, and article"
     ["/blog/mituri-despre-psihoterapia-psihanalitica/", "BlogPosting"],
     ["/blog/ce-se-intampla-in-psihoterapie/", "BlogPosting"],
     ["/blog/nevoia-de-closure/", "BlogPosting"],
+    ["/blog/acasa-de-craciun/", "BlogPosting"],
   ] as const) {
     const response = await request.get(path);
     const html = await response.text();
@@ -246,6 +247,11 @@ test("server-rendered structured data identifies the site, profile, and article"
         "/blog/nevoia-de-closure/": {
           headline: "Nevoia de „closure” după o despărțire",
           datePublished: "2026-11-28T00:00:00.000Z",
+        },
+        "/blog/acasa-de-craciun/": {
+          headline:
+            "Sărbătorile în familie când relația cu părinții e dificilă",
+          datePublished: "2026-12-04T00:00:00.000Z",
         },
       }[path];
       expect(page.headline).toBe(expected?.headline);
