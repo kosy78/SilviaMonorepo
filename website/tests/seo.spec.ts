@@ -154,6 +154,25 @@ test("robots allows public search and ChatGPT discovery", async ({
   expect(robots).toContain("User-agent: OAI-SearchBot");
   expect(robots).toContain("Disallow: /api/");
   expect(robots).toContain("Sitemap: https://despresine.ro/sitemap-index.xml");
+  expect(robots).toContain(
+    "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no",
+  );
+});
+
+test("llms.txt summarises the site and links only to pages that exist", async ({
+  request,
+}) => {
+  const response = await request.get("/llms.txt");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("text/plain");
+  const llms = await response.text();
+  expect(llms).toMatch(/^# DespreSine/);
+  const links = [...llms.matchAll(/\]\((https:\/\/despresine\.ro[^)]*)\)/g)];
+  expect(links.length).toBeGreaterThan(5);
+  for (const [, url] of links) {
+    const linked = await request.get(new URL(url ?? "").pathname);
+    expect(linked.ok(), url).toBe(true);
+  }
 });
 
 test("the sitemap uses only the canonical domain and includes core public pages", async ({
@@ -174,6 +193,10 @@ test("the sitemap uses only the canonical domain and includes core public pages"
       `<loc>${new URL(path, canonicalOrigin).toString()}</loc>`,
     );
   }
+  // Articles carry their own date, so agents can see what changed.
+  expect(sitemap).toContain(
+    "<loc>https://despresine.ro/blog/nevoia-de-closure/</loc><lastmod>2026-11-28T00:00:00.000Z</lastmod>",
+  );
   expect(sitemap).not.toContain("pages.dev");
   expect(sitemap).not.toContain("/despre-silvia/");
   expect(sitemap).not.toMatch(/<loc>[^<]*\/admin\/?<\/loc>/);
@@ -218,10 +241,17 @@ test("server-rendered structured data identifies the site, profile, and article"
           jobTitle: "Psihoterapeut de orientare psihanalitică",
         }),
         expect.objectContaining({
-          "@type": "ProfessionalService",
+          "@type": "LocalBusiness",
           name: "Silvia Dinu",
           url: `${canonicalOrigin}/`,
+          email: "silvia.drn@gmail.com",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "București",
+            addressCountry: "RO",
+          },
           areaServed: { "@type": "City", name: "București" },
+          sameAs: ["https://www.instagram.com/despre.sine/"],
         }),
       ]),
     );
