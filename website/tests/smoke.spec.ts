@@ -1462,7 +1462,13 @@ test("privacy copy preserves spaces around inline links", async ({ page }) => {
   );
 });
 
+// The homepage previews only the three newest articles.
 for (const published of [
+  {
+    title: "Poți merge acasă de Crăciun fără să te întorci în trecut",
+    slug: "acasa-de-craciun",
+    cover: "/images/blog/holiday-scream-2026-12-04.webp",
+  },
   {
     title: "Nevoia de „closure”: iluzia unui final care vindecă",
     slug: "nevoia-de-closure",
@@ -1473,11 +1479,6 @@ for (const published of [
       "Ce se întâmplă, de fapt, în psihoterapie? De ce nu este suficient să primim sfaturi utile?",
     slug: "ce-se-intampla-in-psihoterapie",
     cover: "/images/blog/puzzle-figure-2026-11-12.webp",
-  },
-  {
-    title: "Mituri despre psihoterapia psihanalitică",
-    slug: "mituri-despre-psihoterapia-psihanalitica",
-    cover: "/images/blog/underwater-profiles-2026-10-08.webp",
   },
 ]) {
   test(`homepage published article ${published.slug} links to its complete blog page`, async ({
