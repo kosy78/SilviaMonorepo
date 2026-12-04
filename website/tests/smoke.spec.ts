@@ -1470,7 +1470,7 @@ for (const published of [
     cover: "/images/blog/holiday-scream-2026-12-04.webp",
   },
   {
-    title: "Nevoia de „closure”: iluzia unui final care vindecă",
+    title: "Nevoia de „closure” – iluzia unui final care vindecă",
     slug: "nevoia-de-closure",
     cover: "/images/blog/closure-figure-2026-11-28.webp",
   },

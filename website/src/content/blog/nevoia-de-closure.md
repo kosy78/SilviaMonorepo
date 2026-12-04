@@ -1,5 +1,5 @@
 ---
-title: "Nevoia de „closure”: iluzia unui final care vindecă"
+title: "Nevoia de „closure” – iluzia unui final care vindecă"
 seoTitle: Nevoia de „closure” după o despărțire
 description: De ce o ultimă conversație nu aduce întotdeauna liniștea după o despărțire? Despre nevoia de closure, doliu și ce înseamnă, de fapt, să mergem mai departe.
 publishedAt: 2026-11-28T00:00:00.000Z
