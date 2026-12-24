@@ -43,6 +43,8 @@ ai-train=no` pentru toți agenții și pentru `OAI-SearchBot`. Semnalul descrie
 - **Markdown la `Accept: text/markdown`**: site-ul are puține pagini statice,
   semantice; beneficiul este mic față de efortul de a menține o a doua
   reprezentare a fiecărei pagini.
+  Actualizat pentru homepage prin
+  [[2026-12-24-markdown-pe-homepage-pentru-agenti|decizia din 2026-12-24]].
 - **MCP Server Card**: practica nu are un server MCP. Publicarea unui card
   pentru un serviciu inexistent ar fi falsă.
 
