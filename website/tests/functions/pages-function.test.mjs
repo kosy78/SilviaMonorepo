@@ -278,6 +278,71 @@ test("only the public homepage points agents to llms.txt", async () => {
   assert.equal(preview.headers.get("Link"), null);
 });
 
+test("the homepage serves llms.txt to agents that ask for Markdown", async () => {
+  const request = async ({ accept, path = "/", ...options }) => {
+    let servedPath = path;
+    const response = await onRequest(
+      requestContext({
+        authorization: null,
+        headers: { Accept: accept },
+        next: async (request) => {
+          if (request) servedPath = new URL(request.url).pathname;
+          return new Response("static response", {
+            headers: {
+              "Content-Type": servedPath.endsWith(".txt")
+                ? "text/plain; charset=utf-8"
+                : "text/html; charset=utf-8",
+            },
+          });
+        },
+        path,
+        requestOrigin: canonicalOrigin,
+        ...options,
+      }),
+    );
+    return {
+      servedPath,
+      status: response.status,
+      type: response.headers.get("Content-Type"),
+      vary: response.headers.get("Vary"),
+    };
+  };
+
+  assert.deepEqual(
+    await request({ accept: "text/markdown, text/html;q=0.9, */*;q=0.8" }),
+    {
+      servedPath: "/llms.txt",
+      status: 200,
+      type: "text/markdown; charset=utf-8",
+      vary: "Accept",
+    },
+  );
+  assert.deepEqual(await request({ accept: "text/html,*/*;q=0.8" }), {
+    servedPath: "/",
+    status: 200,
+    type: "text/html; charset=utf-8",
+    vary: "Accept",
+  });
+  assert.deepEqual(
+    await request({ accept: "text/markdown", path: "/contact/" }),
+    {
+      servedPath: "/contact/",
+      status: 200,
+      type: "text/html; charset=utf-8",
+      vary: null,
+    },
+  );
+  assert.equal(
+    (
+      await request({
+        accept: "text/markdown",
+        requestOrigin: siteOrigin,
+      })
+    ).status,
+    401,
+  );
+});
+
 test("non-HTML files get security headers without a page policy", async () => {
   const response = await onRequest(
     requestContext({

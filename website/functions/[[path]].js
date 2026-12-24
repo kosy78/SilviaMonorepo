@@ -46,6 +46,7 @@ const SECURITY_HEADERS = {
   "Permissions-Policy":
     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
 };
+const LLMS_TXT_PATH = "/llms.txt";
 const LLMS_TXT_LINK = '</llms.txt>; rel="describedby"; type="text/plain"';
 const MAX_CONTACT_BODY_BYTES = 12_000;
 const MAX_REFLECTION_RESULT_LENGTH = 2_000;
@@ -380,10 +381,24 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 308);
   }
 
-  const response = isGoogleVerification
-    ? await context.next(new Request(url, context.request))
-    : await context.next();
+  // llms.txt is already a Markdown summary of the site, so agents that ask the
+  // homepage for Markdown get it instead of a second copy of the page.
+  const isHomepage = url.pathname === "/";
+  const wantsMarkdown =
+    isHomepage &&
+    (context.request.method === "GET" || context.request.method === "HEAD") &&
+    context.request.headers.get("Accept")?.includes("text/markdown");
+  if (wantsMarkdown) url.pathname = LLMS_TXT_PATH;
+
+  const response =
+    isGoogleVerification || wantsMarkdown
+      ? await context.next(new Request(url, context.request))
+      : await context.next();
   const securedResponse = withSecurityHeaders(response);
+  if (isHomepage) securedResponse.headers.append("Vary", "Accept");
+  if (wantsMarkdown && response.ok) {
+    securedResponse.headers.set("Content-Type", "text/markdown; charset=utf-8");
+  }
 
   if (!isPublicSite) {
     securedResponse.headers.set("Cache-Control", "private, no-store");
@@ -405,7 +420,7 @@ export async function onRequest(context) {
     securedResponse.headers.set("Cache-Control", STABLE_PUBLIC_ASSET_CACHE);
   }
   // RFC 8288 pointer so agents can find the site summary without guessing.
-  if (url.pathname === "/") {
+  if (isHomepage) {
     securedResponse.headers.set("Link", LLMS_TXT_LINK);
   }
   return securedResponse;

@@ -1147,7 +1147,7 @@ test("mobile navigation lists the Competențe sub-pages inline", async ({
   const submenu = page.locator("#submeniu-competente");
   await expect(page.locator("[data-submenu-toggle]")).toBeHidden();
   await expect(submenu.getByRole("link")).toHaveText([
-    /^Formare și arii de lucru/,
+    /^Formare și abordare psihoterapeutică/,
     /^Consiliere parentală/,
   ]);
 });
