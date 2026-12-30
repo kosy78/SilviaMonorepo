@@ -9,11 +9,6 @@ import {
   CardTitle,
 } from "../ui/card";
 
-interface Props {
-  campaignPage?: boolean;
-}
-
-const { campaignPage = false } = Astro.props;
 const defaultMeasurementId = "G-D490J31F6H";
 const measurementId =
   import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() || defaultMeasurementId;
@@ -40,14 +35,15 @@ const hasMeasurementId = Boolean(measurementId);
             id="analytics-consent-description"
             className="mt-0.5 text-sm leading-6 text-pretty text-foreground!"
           >
-            Cu acordul dumneavoastră, folosim Google Analytics pentru a înțelege
-            cum este utilizat site-ul.
+            <span data-analytics-only-text>
+              Cu acordul dumneavoastră, folosim Google Analytics pentru a
+              înțelege cum este utilizat site-ul.
+            </span>
             {metaPixelId && (
-              <span data-marketing-consent hidden>
-                {" "}
-                Separat, Meta Pixel ne arată dacă reclamele noastre aduc vizite.
-                Meta află astfel că ați deschis pagina unui cabinet de
-                psihoterapie și poate lega vizita de contul dumneavoastră.{" "}
+              <span data-marketing-text hidden>
+                Cu acordul dumneavoastră, folosim Google Analytics și Meta Pixel
+                pentru a înțelege cum este utilizat site-ul și dacă reclamele
+                aduc vizite.{" "}
                 <a
                   class="underline underline-offset-4"
                   href="/politica-cookies/#meta-pixel"
@@ -57,43 +53,6 @@ const hasMeasurementId = Boolean(measurementId);
               </span>
             )}
           </CardDescription>
-          {metaPixelId && (
-            <details
-              data-marketing-consent
-              data-consent-choices
-              hidden
-              class="mt-2 text-sm"
-            >
-              <summary class="min-h-11 cursor-pointer content-center underline underline-offset-4">
-                Alegeți separat
-              </summary>
-              <label class="flex min-h-11 cursor-pointer items-center gap-3">
-                <input
-                  type="checkbox"
-                  class="accent-primary size-5"
-                  data-choice-analytics
-                />
-                Statistici (Google Analytics)
-              </label>
-              <label class="flex min-h-11 cursor-pointer items-center gap-3">
-                <input
-                  type="checkbox"
-                  class="accent-primary size-5"
-                  data-choice-marketing
-                />
-                Reclame (Meta Pixel)
-              </label>
-              <Button
-                type="button"
-                data-consent-save
-                variant="outline"
-                size="sm"
-                className="mt-2 min-h-11"
-              >
-                Salvați alegerea
-              </Button>
-            </details>
-          )}
         </CardHeader>
 
         <CardFooter className="flex-row items-center justify-start gap-2 px-4 py-2.5">
@@ -123,7 +82,6 @@ const hasMeasurementId = Boolean(measurementId);
         src="/analytics-consent.js"
         data-ga-measurement-id={measurementId}
         data-meta-pixel-id={metaPixelId || undefined}
-        data-campaign-page={(metaPixelId && campaignPage) || undefined}
       />
     </>
   )

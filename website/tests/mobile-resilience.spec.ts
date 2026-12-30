@@ -7,8 +7,6 @@ const pages = [
   "/reflectie-ghidata/",
   "/blog/",
   "/contact/",
-  "/prima-intalnire/",
-  "/terapie-online/",
 ] as const;
 
 test.beforeEach(async ({ page }, testInfo) => {

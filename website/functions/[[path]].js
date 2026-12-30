@@ -39,10 +39,9 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
-// Meta Pixel (after its own consent) is limited to the ad landing pages, so no
-// other page can reach Meta.
-const CAMPAIGN_PATHS = new Set(["/prima-intalnire/", "/terapie-online/"]);
-const CAMPAIGN_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace(
+// Meta Pixel (after consent, for visits from our ads) is limited to the Contact
+// page, so no other page can reach Meta.
+const CONTACT_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace(
   "script-src 'self'",
   "script-src 'self' https://connect.facebook.net",
 )
@@ -446,8 +445,8 @@ function withSecurityHeaders(response, pathname) {
   if (securedResponse.headers.get("Content-Type")?.startsWith("text/html")) {
     securedResponse.headers.set(
       "Content-Security-Policy",
-      CAMPAIGN_PATHS.has(pathname)
-        ? CAMPAIGN_CONTENT_SECURITY_POLICY
+      pathname === "/contact/"
+        ? CONTACT_CONTENT_SECURITY_POLICY
         : CONTENT_SECURITY_POLICY,
     );
   }

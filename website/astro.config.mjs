@@ -90,9 +90,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.endsWith("/design-system/") &&
-        !page.endsWith("/reflectie-ghidata/rezultat/") &&
-        !page.endsWith("/prima-intalnire/") &&
-        !page.endsWith("/terapie-online/"),
+        !page.endsWith("/reflectie-ghidata/rezultat/"),
       serialize(item) {
         const { pathname } = new URL(item.url);
         const lastmod =

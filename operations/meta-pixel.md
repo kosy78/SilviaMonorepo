@@ -8,19 +8,20 @@ Meta. Verificat: 2026-12-30.
 | | |
 | --- | --- |
 | Scop | câte vizite aduc reclamele de pe Facebook și Instagram |
-| Pagini | numai `/prima-intalnire/` și `/terapie-online/` |
+| Pagina | numai `/contact/`, când adresa conține `utm_source=meta` (linkul din reclame) |
 | Eveniment | numai `PageView`, o dată, după acord |
-| Acord | separat de Google Analytics, nebifat implicit, cheia `silvia.marketingConsent` |
+| Acord | în același panou cu Google Analytics, o singură alegere pentru amândouă (cerut de utilizator, 2026-12-30: panoul rămâne scurt); cheia `silvia.marketingConsent` |
 | Retragere | din footer, pe orice pagină; șterge `_fbp` și `_fbc` |
 
 Nu trimitem: mesajul, numele, emailul, faptul că cineva a scris, răspunsurile din
 „O primă explorare”, textul butoanelor. Potrivirea avansată și configurarea
 automată rămân oprite. Celelalte pagini nu pot contacta Meta: regula de securitate
-a site-ului (`website/functions/[[path]].js`) o blochează. Vizitele venite din alte
-pagini ale site-ului nu se raportează, ca Meta să nu primească adresa lor.
+a site-ului (`website/functions/[[path]].js`) o blochează. Cine
+deschide pagina Contact altfel decât din reclamă vede panoul obișnuit, fără Meta.
 
-Solicitările se numără din email: mesajele trimise din aceste două pagini au
-rândul „Format preferat”; cele din pagina Contact nu îl au.
+Reclamele trimit la `https://despresine.ro/contact/?utm_source=meta`. Solicitările
+venite din reclame nu se disting în email; Silvia întreabă „Cum ați aflat de
+cabinet?”.
 
 ## Pornire
 
@@ -29,14 +30,15 @@ rândul „Format preferat”; cele din pagina Contact nu îl au.
    (`defaultPixelId`) sau în variabila `PUBLIC_META_PIXEL_ID` din Cloudflare Pages.
 3. În Events Manager: oprite „Automatic advanced matching” și „Track events
    automatically without code”.
-4. După publicare, se verifică în „Test events” un singur `PageView` pe fiecare
-   pagină, numai după „Acceptați”.
+4. După publicare, se verifică în „Test events” un singur `PageView` pe
+   `/contact/?utm_source=meta`, numai după „Acceptați”.
 
 Oprire: ID-ul se golește și site-ul se publică din nou.
 
 ## De verificat înainte de pornire
 
-- Textele politicilor și ale panoului, de o persoană cu pregătire juridică. Vizita
+- Textele politicilor și ale panoului, de o persoană cu pregătire juridică,
+  inclusiv dacă o singură alegere pentru statistici și reclame este suficientă. Vizita
   la pagina unui cabinet de psihoterapie poate fi considerată dată privind
   sănătatea (art. 9 GDPR), de aceea se cere acord explicit.
 - Acordul Silviei, ca operator al datelor, inclusiv pentru secretul profesional.

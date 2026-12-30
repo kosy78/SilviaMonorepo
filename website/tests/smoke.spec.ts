@@ -17,8 +17,6 @@ const pages = [
   "/contact/",
   "/politica-de-confidentialitate/",
   "/politica-cookies/",
-  "/prima-intalnire/",
-  "/terapie-online/",
 ] as const;
 
 for (const path of pages) {

@@ -1,11 +1,11 @@
 ---
-title: Meta Pixel numai pe paginile deschise din reclame
+title: Meta Pixel numai pe pagina Contact, pentru vizitele din reclame
 date: 2026-12-30
 status: proposed
 area: website
 ---
 
-# Meta Pixel numai pe paginile deschise din reclame
+# Meta Pixel numai pe pagina Contact, pentru vizitele din reclame
 
 ## Context
 
@@ -15,10 +15,15 @@ Meta despre date de sănătate.
 
 ## Decizie
 
-Pixelul rulează numai pe `/prima-intalnire/` și `/terapie-online/`, după un acord
-separat, și trimite numai `PageView`. Nu trimite faptul că cineva a scris: la
+Reclamele trimit la pagina Contact existentă. Două pagini noi, construite inițial
+pentru reclame, au fost scoase la cererea utilizatorului.
+
+Pixelul rulează numai pe `/contact/?utm_source=meta`, după acord,
+și trimite numai `PageView`. Panoul de confidențialitate rămâne cel scurt, cu două
+butoane; alegerea acoperă și Google Analytics. Nu trimite faptul că cineva a scris: la
 câteva solicitări pe lună Meta nu poate optimiza după ele, iar informația ar spune
-Meta cine a contactat un psihoterapeut. Solicitările se numără din email.
+Meta cine a contactat un psihoterapeut. Solicitările se numără
+întrebând „Cum ați aflat de cabinet?”.
 
 ## Consecințe
 

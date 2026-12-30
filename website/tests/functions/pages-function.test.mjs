@@ -247,12 +247,10 @@ test("public pages carry security headers and a content security policy", async 
   assert.match(response.headers.get("Permissions-Policy"), /camera=\(\)/);
 });
 
-test("only ad landing pages may load Meta Pixel", async () => {
+test("only the Contact page may load Meta Pixel", async () => {
   for (const [path, allowed] of [
-    ["/prima-intalnire/", true],
-    ["/terapie-online/", true],
+    ["/contact/", true],
     ["/", false],
-    ["/contact/", false],
     ["/reflectie-ghidata/", false],
   ]) {
     const response = await onRequest(

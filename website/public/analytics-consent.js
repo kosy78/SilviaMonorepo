@@ -17,20 +17,18 @@
   var rejectButton = document.querySelector("[data-analytics-reject]");
   var returnFocusTarget = null;
 
-  // Meta Pixel has its own consent and runs only on ad landing pages. Visits
-  // that arrive from another page of this site are skipped, because the pixel
-  // would also send that page's address as the referrer.
+  // Meta Pixel has its own stored consent and runs only on the Contact page,
+  // for visits opened from our ads (their links end in ?utm_source=meta).
   var pixelId = currentScript.getAttribute("data-meta-pixel-id");
   var marketingKey = "silvia.marketingConsent";
   var currentMarketing = pixelId ? getStoredConsent(marketingKey) : null;
   var isPixelPage = Boolean(
     pixelId &&
-    currentScript.hasAttribute("data-campaign-page") &&
-    document.referrer.indexOf(window.location.origin + "/") !== 0,
+    window.location.pathname === "/contact/" &&
+    new URLSearchParams(window.location.search).get("utm_source") === "meta",
   );
-  var saveButton = document.querySelector("[data-consent-save]");
-  var analyticsChoice = document.querySelector("[data-choice-analytics]");
-  var marketingChoice = document.querySelector("[data-choice-marketing]");
+  var analyticsOnlyText = document.querySelector("[data-analytics-only-text]");
+  var marketingText = document.querySelector("[data-marketing-text]");
 
   window.dataLayer = window.dataLayer || [];
   window.gtag =
@@ -70,13 +68,13 @@
     return isPixelPage || currentMarketing !== null;
   }
 
-  function applyChoice(analytics, marketing) {
-    currentConsent = analytics;
-    storeConsent(consentKey, analytics);
+  function applyChoice(value) {
+    currentConsent = value;
+    storeConsent(consentKey, value);
 
     if (asksAboutMarketing()) {
-      currentMarketing = marketing;
-      storeConsent(marketingKey, marketing);
+      currentMarketing = value;
+      storeConsent(marketingKey, value);
     }
 
     syncConsentState();
@@ -207,16 +205,9 @@
     }
 
     if (panel) {
-      panel
-        .querySelectorAll("[data-marketing-consent]")
-        .forEach(function (element) {
-          element.hidden = !asksAboutMarketing();
-        });
-      if (analyticsChoice) {
-        analyticsChoice.checked = currentConsent === accepted;
-      }
-      if (marketingChoice) {
-        marketingChoice.checked = currentMarketing === accepted;
+      if (analyticsOnlyText && marketingText) {
+        analyticsOnlyText.hidden = asksAboutMarketing();
+        marketingText.hidden = !asksAboutMarketing();
       }
       panel.hidden = false;
     }
@@ -296,22 +287,13 @@
 
   if (acceptButton) {
     acceptButton.addEventListener("click", function () {
-      applyChoice(accepted, accepted);
+      applyChoice(accepted);
     });
   }
 
   if (rejectButton) {
     rejectButton.addEventListener("click", function () {
-      applyChoice(rejected, rejected);
-    });
-  }
-
-  if (saveButton) {
-    saveButton.addEventListener("click", function () {
-      applyChoice(
-        analyticsChoice.checked ? accepted : rejected,
-        marketingChoice.checked ? accepted : rejected,
-      );
+      applyChoice(rejected);
     });
   }
 

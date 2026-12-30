@@ -5,17 +5,6 @@ import { Field, FieldGroup, FieldLabel } from "../ui/field";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 
-interface Props {
-  /** "ask" shows the choice; "online" sends it without asking. */
-  meetingFormat?: "ask" | "online";
-}
-
-const { meetingFormat }: Props = Astro.props;
-const formatOptions = [
-  { value: "cabinet", label: "În cabinet" },
-  { value: "online", label: "Online" },
-  { value: "nesigur", label: "Încă nu știu" },
-];
 const emailHref =
   "mailto:silvia.drn@gmail.com?subject=Solicitare%20pentru%20o%20prim%C4%83%20%C3%AEnt%C3%A2lnire";
 ---
@@ -86,33 +75,6 @@ const emailHref =
           disabled
         />
       </div>
-
-      {
-        meetingFormat === "online" && (
-          <input type="hidden" name="meeting_format" value="online" />
-        )
-      }
-      {
-        meetingFormat === "ask" && (
-          <fieldset>
-            <legend class="text-sm">Cum v-ar fi mai ușor să ne vedem?</legend>
-            <div class="mt-2 flex flex-wrap gap-x-6">
-              {formatOptions.map(({ value, label }) => (
-                <label class="flex min-h-11 cursor-pointer items-center gap-3">
-                  <input
-                    class="accent-primary size-5"
-                    type="radio"
-                    name="meeting_format"
-                    value={value}
-                    checked={value === "nesigur"}
-                  />
-                  {label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        )
-      }
 
       <Field>
         <FieldLabel htmlFor="contact-availability">
