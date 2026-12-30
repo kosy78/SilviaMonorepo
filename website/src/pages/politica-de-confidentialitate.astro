@@ -1,6 +1,7 @@
 ---
 import Container from "../components/ui/Container.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { metaPixelId } from "../lib/meta-pixel";
 
 // Copy status: in review after adding the contact form, Cloudflare Email
 // Service and the optional reflection-result inclusion. Re-review controller,
@@ -103,12 +104,45 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           a mecanismului de informare sau consimțământ.
         </p>
 
+        {
+          metaPixelId && (
+            <>
+              <h2>Reclame și Meta Pixel</h2>
+              <p>
+                Pe paginile deschise din reclamele noastre de pe Facebook și
+                Instagram, Meta Pixel este încărcat numai cu acordul
+                dumneavoastră explicit, separat de cel pentru statistici. Meta
+                află că ați deschis pagina unui cabinet de psihoterapie și poate
+                lega vizita de contul dumneavoastră. Nu trimitem mesajul,
+                numele, adresa de email sau faptul că ați scris. Refuzul nu
+                schimbă nimic în folosirea site-ului. Detalii în{" "}
+                <a href="/politica-cookies/#meta-pixel">politica de cookies</a>.
+              </p>
+              <p>
+                Pentru colectarea și transmiterea acestor date, Silvia Dinu și
+                Meta Platforms Ireland sunt operatori asociați. Meta poate
+                transfera date în afara Spațiului Economic European, conform{" "}
+                <a
+                  href="https://www.facebook.com/privacy/policy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  politicii sale de confidențialitate
+                </a>
+                .
+              </p>
+            </>
+          )
+        }
+
         <h2>Scopuri</h2>
         <p>
           Datele pot fi folosite pentru a răspunde solicitărilor de contact,
           pentru administrarea și securitatea website-ului, pentru respectarea
           unor obligații legale și, doar cu consimțământ, pentru statistici
-          agregate privind folosirea site-ului.
+          agregate privind folosirea site-ului{
+            metaPixelId && " și pentru măsurarea reclamelor"
+          }.
         </p>
 
         <h2>Cui pot fi comunicate datele</h2>
@@ -117,8 +151,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           funcționării: Cloudflare pentru găzduire, securitate și transmiterea
           formularului, Google pentru email, Google Maps când este încărcată
           harta orientativă din pagina Contact și, numai după consimțământ,
-          Google Analytics. Nu vindem date personale și nu folosim datele de
-          contact pentru liste de marketing.
+          Google Analytics{metaPixelId && " și Meta Pixel"}. Nu vindem date
+          personale și nu folosim datele de contact pentru liste de marketing.
         </p>
 
         <h2>Cât timp sunt păstrate</h2>
@@ -133,7 +167,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           În condițiile legislației aplicabile, puteți solicita acces la date,
           rectificarea sau ștergerea lor, restricționarea prelucrării, opoziția
           la prelucrare, portabilitatea datelor și retragerea consimțământului
-          pentru analytics. Puteți trimite solicitarea la
+          pentru analytics{metaPixelId && " sau pentru Meta Pixel"}. Puteți
+          trimite solicitarea la
           {" "}<a href="mailto:silvia.drn@gmail.com">silvia.drn@gmail.com</a>.
         </p>
         <p>

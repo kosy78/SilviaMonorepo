@@ -1,6 +1,7 @@
 ---
 import Container from "../components/ui/Container.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { metaPixelId } from "../lib/meta-pixel";
 
 // Copy status: in review after contact-form and analytics configuration changes.
 ---
@@ -23,9 +24,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <Container>
       <div class="prose-editorial">
         <p>
-          Website-ul este construit cu o arhitectură cât mai simplă și nu
-          folosește cookies de publicitate. Google Analytics este încărcat numai
-          după consimțământul dumneavoastră.
+          {
+            metaPixelId
+              ? "Website-ul este construit cu o arhitectură cât mai simplă. Google Analytics și, numai pe paginile deschise din reclamele noastre, Meta Pixel sunt încărcate doar după consimțământul dumneavoastră, cerut separat pentru fiecare."
+              : "Website-ul este construit cu o arhitectură cât mai simplă și nu folosește cookies de publicitate. Google Analytics este încărcat numai după consimțământul dumneavoastră."
+          }
         </p>
         <p>
           Cloudflare Web Analytics este dezactivat pentru V1. Formularul de
@@ -56,6 +59,46 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           Durata configurată pentru cookies analytics este de până la 180 de zile.
         </p>
 
+        {
+          metaPixelId && (
+            <>
+              <h2 id="meta-pixel">Meta Pixel</h2>
+              <p>
+                Paginile „Prima întâlnire” și „Terapie online” sunt deschise din
+                reclamele noastre de pe Facebook și Instagram. Numai pe aceste
+                două pagini și numai dacă acceptați, website-ul încarcă Meta
+                Pixel, un serviciu Meta Platforms Ireland, pentru a afla câte
+                vizite aduc reclamele.
+              </p>
+              <p>
+                Meta primește adresa paginii, momentul vizitei, adresa IP, date
+                despre browser și identificatorul reclamei și le poate lega de
+                contul dumneavoastră de Facebook sau Instagram. Vizita la pagina
+                unui cabinet de psihoterapie poate spune ceva despre sănătate
+                sau viața personală; de aceea vă cerem acordul explicit. Nu
+                trimitem către Meta mesajul, numele, adresa de email, faptul că
+                ați scris sau răspunsurile din „O primă explorare”.
+              </p>
+              <p>
+                Meta Pixel poate seta cookies precum <code>_fbp</code> și{" "}
+                <code>_fbc</code>, de regulă pentru cel mult 90 de zile.
+                Alegerea este reținută local, sub cheia{" "}
+                <code>silvia.marketingConsent</code>. Când vă retrageți acordul,
+                oprim Meta Pixel și ștergem aceste cookies. Datele deja primite
+                de Meta sunt prelucrate conform{" "}
+                <a
+                  href="https://www.facebook.com/privacy/policy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  politicii sale de confidențialitate
+                </a>
+                .
+              </p>
+            </>
+          )
+        }
+
         <h2>Google Maps</h2>
         <p>
           Pe pagina Contact, harta orientativă pentru zona Piața Victoriei /
@@ -76,9 +119,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <h2>Cum modificați alegerea</h2>
         <p>
-          Puteți modifica oricând alegerea din butonul „Setări analytics” din
-          footer. De asemenea, puteți șterge cookies și datele site-ului din
-          setările browserului.
+          Puteți modifica oricând alegerea din butonul „{
+            metaPixelId ? "Setări confidențialitate" : "Setări analytics"
+          }” din footer. De asemenea, puteți șterge cookies și datele site-ului
+          din setările browserului.
         </p>
 
         <h2>Schimbări viitoare</h2>

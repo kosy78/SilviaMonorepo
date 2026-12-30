@@ -5,6 +5,7 @@ import footerLeafShadows from "../../assets/footer/homepage-hero-leaf-shadows.jp
 import acppbLogo from "../../assets/footer/affiliations/acpp-b.png";
 import copsiLogo from "../../assets/footer/affiliations/colegiul-psihologilor.png";
 import tituMaiorescuLogo from "../../assets/footer/affiliations/universitatea-titu-maiorescu.jpg";
+import { metaPixelId } from "../../lib/meta-pixel";
 import { cn } from "../../lib/utils";
 import Container from "../ui/Container.astro";
 import ActionLink from "../ui/ActionLink.astro";
@@ -179,7 +180,7 @@ const affiliations = [
                 "justify-start",
               )}
             >
-              Setări analytics
+              {metaPixelId ? "Setări confidențialitate" : "Setări analytics"}
             </button>
           </li>
         </ul>

@@ -18,6 +18,7 @@ interface Props {
   articleImage?: string;
   socialImage?: string;
   socialImageAlt?: string;
+  campaignPage?: boolean;
 }
 
 const {
@@ -33,6 +34,7 @@ const {
   articleImage,
   socialImage = "/images/social/despresine.jpg",
   socialImageAlt = "DespreSine",
+  campaignPage = false,
 } = Astro.props;
 const documentTitle = title === "DespreSine" ? title : `${title} | DespreSine`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -219,7 +221,7 @@ const showStructuredData = canonical && !robots?.includes("noindex");
       flush={isHomepage || footerFlush}
       showMeetingAction={!isHomepage}
     />
-    <AnalyticsConsent />
+    <AnalyticsConsent campaignPage={campaignPage} />
     <ScrollReveal />
   </body>
 </html>
