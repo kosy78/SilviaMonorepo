@@ -183,8 +183,10 @@ publication.
 - Keep static Astro surfaces hydration-free. Astro links may consume exported
   component variants directly; reserve hydrated React components for real
   interaction, and measure bundle impact before adding new primitives.
-- Google Analytics is the only V1 analytics path and loads only after explicit
-  consent. Cloudflare Web Analytics is disabled; re-enabling it requires a new
+- Google Analytics is the only site-wide analytics path and loads only after
+  explicit consent. Meta Pixel is limited to Contact page visits opened from ads, loads
+  only after consent and stays off without an ID; see
+  `/operations/meta-pixel.md`. Cloudflare Web Analytics is disabled; re-enabling it requires a new
   decision and privacy review.
 - Optimize images, fonts, and loading behavior.
 - Do not add schema, testimonials, reviews, or credentials that cannot be

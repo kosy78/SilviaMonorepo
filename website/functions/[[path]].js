@@ -39,6 +39,17 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
+// Meta Pixel (after consent, for visits from our ads) is limited to the Contact
+// page, so no other page can reach Meta.
+const CONTACT_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY.replace(
+  "script-src 'self'",
+  "script-src 'self' https://connect.facebook.net",
+)
+  .replace("img-src 'self'", "img-src 'self' https://www.facebook.com")
+  .replace(
+    "connect-src 'self'",
+    "connect-src 'self' https://www.facebook.com https://connect.facebook.net",
+  );
 const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Frame-Options": "DENY",
@@ -394,7 +405,7 @@ export async function onRequest(context) {
     isGoogleVerification || wantsMarkdown
       ? await context.next(new Request(url, context.request))
       : await context.next();
-  const securedResponse = withSecurityHeaders(response);
+  const securedResponse = withSecurityHeaders(response, url.pathname);
   if (isHomepage) securedResponse.headers.append("Vary", "Accept");
   if (wantsMarkdown && response.ok) {
     securedResponse.headers.set("Content-Type", "text/markdown; charset=utf-8");
@@ -426,7 +437,7 @@ export async function onRequest(context) {
   return securedResponse;
 }
 
-function withSecurityHeaders(response) {
+function withSecurityHeaders(response, pathname) {
   const securedResponse = new Response(response.body, response);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     securedResponse.headers.set(name, value);
@@ -434,7 +445,9 @@ function withSecurityHeaders(response) {
   if (securedResponse.headers.get("Content-Type")?.startsWith("text/html")) {
     securedResponse.headers.set(
       "Content-Security-Policy",
-      CONTENT_SECURITY_POLICY,
+      pathname === "/contact/"
+        ? CONTACT_CONTENT_SECURITY_POLICY
+        : CONTENT_SECURITY_POLICY,
     );
   }
   return securedResponse;

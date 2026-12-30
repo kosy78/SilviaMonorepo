@@ -90,6 +90,9 @@ jobs:
 
       - run: pnpm build
         if: needs.changes.outputs.website == 'true'
+        env:
+          # Made-up ID so the consent tests cover Meta Pixel; never deployed.
+          PUBLIC_META_PIXEL_ID: "1234567890"
 
       - run: pnpm test:blog
         if: needs.changes.outputs.website == 'true'

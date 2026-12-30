@@ -1,4 +1,5 @@
 ---
+import { metaPixelId } from "../../lib/meta-pixel";
 import { Button } from "../ui/button";
 import {
   Card,
@@ -34,8 +35,23 @@ const hasMeasurementId = Boolean(measurementId);
             id="analytics-consent-description"
             className="mt-0.5 text-sm leading-6 text-pretty text-foreground!"
           >
-            Cu acordul dumneavoastră, folosim Google Analytics pentru a înțelege
-            cum este utilizat site-ul.
+            <span data-analytics-only-text>
+              Cu acordul dumneavoastră, folosim Google Analytics pentru a
+              înțelege cum este utilizat site-ul.
+            </span>
+            {metaPixelId && (
+              <span data-marketing-text hidden>
+                Cu acordul dumneavoastră, folosim Google Analytics și Meta Pixel
+                pentru a înțelege cum este utilizat site-ul și dacă reclamele
+                aduc vizite.{" "}
+                <a
+                  class="underline underline-offset-4"
+                  href="/politica-cookies/#meta-pixel"
+                >
+                  Detalii
+                </a>
+              </span>
+            )}
           </CardDescription>
         </CardHeader>
 
@@ -65,6 +81,7 @@ const hasMeasurementId = Boolean(measurementId);
         defer
         src="/analytics-consent.js"
         data-ga-measurement-id={measurementId}
+        data-meta-pixel-id={metaPixelId || undefined}
       />
     </>
   )

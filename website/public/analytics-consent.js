@@ -10,12 +10,25 @@
   var consentKey = "silvia.analyticsConsent";
   var accepted = "accepted";
   var rejected = "rejected";
-  var currentConsent = getStoredConsent();
+  var currentConsent = getStoredConsent(consentKey);
   var panel = document.querySelector("[data-analytics-consent]");
   var settingsButton = document.querySelector("[data-analytics-settings]");
   var acceptButton = document.querySelector("[data-analytics-accept]");
   var rejectButton = document.querySelector("[data-analytics-reject]");
   var returnFocusTarget = null;
+
+  // Meta Pixel has its own stored consent and runs only on the Contact page,
+  // for visits opened from our ads (their links end in ?utm_source=meta).
+  var pixelId = currentScript.getAttribute("data-meta-pixel-id");
+  var marketingKey = "silvia.marketingConsent";
+  var currentMarketing = pixelId ? getStoredConsent(marketingKey) : null;
+  var isPixelPage = Boolean(
+    pixelId &&
+    window.location.pathname === "/contact/" &&
+    new URLSearchParams(window.location.search).get("utm_source") === "meta",
+  );
+  var analyticsOnlyText = document.querySelector("[data-analytics-only-text]");
+  var marketingText = document.querySelector("[data-marketing-text]");
 
   window.dataLayer = window.dataLayer || [];
   window.gtag =
@@ -34,23 +47,37 @@
   window.gtag("set", "allow_google_signals", false);
   window.gtag("set", "allow_ad_personalization_signals", false);
 
-  function getStoredConsent() {
+  function getStoredConsent(key) {
     try {
-      var value = window.localStorage.getItem(consentKey);
+      var value = window.localStorage.getItem(key);
       return value === accepted || value === rejected ? value : null;
     } catch (error) {
       return null;
     }
   }
 
-  function storeConsent(value) {
-    currentConsent = value;
-
+  function storeConsent(key, value) {
     try {
-      window.localStorage.setItem(consentKey, value);
+      window.localStorage.setItem(key, value);
     } catch (error) {
       // If storage is blocked, honor the choice for this page load.
     }
+  }
+
+  function asksAboutMarketing() {
+    return isPixelPage || currentMarketing !== null;
+  }
+
+  function applyChoice(value) {
+    currentConsent = value;
+    storeConsent(consentKey, value);
+
+    if (asksAboutMarketing()) {
+      currentMarketing = value;
+      storeConsent(marketingKey, value);
+    }
+
+    syncConsentState();
   }
 
   function sanitizeUrl(value) {
@@ -109,6 +136,63 @@
     updateConsent(rejected);
   }
 
+  function loadMetaPixel() {
+    if (window.fbq) {
+      window.fbq("consent", "grant");
+      return;
+    }
+
+    var fbq = (window.fbq = function () {
+      if (fbq.callMethod) {
+        fbq.callMethod.apply(fbq, arguments);
+      } else {
+        fbq.queue.push(arguments);
+      }
+    });
+    window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.queue = [];
+    fbq.disablePushState = true;
+
+    // Without this, the pixel also sends button labels and page metadata.
+    fbq("set", "autoConfig", false, pixelId);
+    fbq("init", pixelId);
+    fbq("track", "PageView");
+
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(tag);
+  }
+
+  function disableMetaPixel() {
+    if (window.fbq) {
+      window.fbq("consent", "revoke");
+    }
+
+    ["_fbp", "_fbc"].forEach(function (name) {
+      var expired = name + "=; Max-Age=0; path=/";
+      document.cookie = expired;
+      document.cookie = expired + "; domain=." + window.location.hostname;
+    });
+  }
+
+  function syncMarketingState() {
+    if (!pixelId) {
+      return;
+    }
+
+    if (currentMarketing === accepted) {
+      if (isPixelPage) {
+        loadMetaPixel();
+      }
+    } else {
+      disableMetaPixel();
+    }
+  }
+
   function showPanel() {
     var activeElement = document.activeElement;
     if (
@@ -121,6 +205,10 @@
     }
 
     if (panel) {
+      if (analyticsOnlyText && marketingText) {
+        analyticsOnlyText.hidden = asksAboutMarketing();
+        marketingText.hidden = !asksAboutMarketing();
+      }
       panel.hidden = false;
     }
 
@@ -164,18 +252,16 @@
   function syncConsentState() {
     if (currentConsent === accepted) {
       loadGoogleAnalytics();
-      hidePanel();
-      return;
-    }
-
-    if (currentConsent === rejected) {
+    } else {
       disableGoogleAnalytics();
-      hidePanel();
-      return;
     }
+    syncMarketingState();
 
-    disableGoogleAnalytics();
-    showPanel();
+    if (currentConsent === null || (isPixelPage && currentMarketing === null)) {
+      showPanel();
+    } else {
+      hidePanel();
+    }
   }
 
   function trackContactEmailClick(event) {
@@ -201,17 +287,13 @@
 
   if (acceptButton) {
     acceptButton.addEventListener("click", function () {
-      storeConsent(accepted);
-      loadGoogleAnalytics();
-      hidePanel();
+      applyChoice(accepted);
     });
   }
 
   if (rejectButton) {
     rejectButton.addEventListener("click", function () {
-      storeConsent(rejected);
-      disableGoogleAnalytics();
-      hidePanel();
+      applyChoice(rejected);
     });
   }
 

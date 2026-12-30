@@ -42,6 +42,9 @@ Cloudflare Web Analytics a fost dezactivat din configurația Pages la
 mecanism analytics V1. Reactivarea unui alt flux analytics cere o decizie și o
 re-revizuire separată.
 
+Meta Pixel, pe pagina Contact deschisă din reclame, este documentat separat în
+`operations/meta-pixel.md`.
+
 ## Date colectate
 
 Evenimente V1:

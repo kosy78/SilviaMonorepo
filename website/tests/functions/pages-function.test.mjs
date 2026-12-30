@@ -247,6 +247,33 @@ test("public pages carry security headers and a content security policy", async 
   assert.match(response.headers.get("Permissions-Policy"), /camera=\(\)/);
 });
 
+test("only the Contact page may load Meta Pixel", async () => {
+  for (const [path, allowed] of [
+    ["/contact/", true],
+    ["/", false],
+    ["/reflectie-ghidata/", false],
+  ]) {
+    const response = await onRequest(
+      requestContext({
+        authorization: null,
+        next: async () =>
+          new Response("<!doctype html>", {
+            headers: { "Content-Type": "text/html; charset=utf-8" },
+          }),
+        path,
+        requestOrigin: canonicalOrigin,
+      }),
+    );
+    const policy = response.headers.get("Content-Security-Policy");
+    for (const directive of ["script-src", "connect-src", "img-src"]) {
+      const sources = policy
+        .split("; ")
+        .find((entry) => entry.startsWith(directive));
+      assert.equal(sources.includes("facebook"), allowed, `${path} ${sources}`);
+    }
+  }
+});
+
 test("only the public homepage points agents to llms.txt", async () => {
   const html = async () =>
     new Response("<!doctype html>", {
